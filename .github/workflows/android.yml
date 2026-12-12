@@ -38,7 +38,7 @@ jobs:
 
       - name: İmza anahtarı
         env:
-          KEYSTORE_B64: ''
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/upload.jks
@@ -50,7 +50,7 @@ jobs:
       - name: AAB ve APK derle
         working-directory: android
         env:
-          ANDROID_KEYSTORE_PASSWORD: ''
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: upload
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: 1.0.${{ github.run_number }}
